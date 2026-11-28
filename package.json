@@ -1,0 +1,17 @@
+{
+  "name": "li-hao-home",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Li Hao — Minimalist 16-bit Pixel RPG Personal Homepage",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && bunx wrangler deploy"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

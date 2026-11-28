@@ -1,0 +1,14 @@
+{
+  "name": "li-hao-home",
+  "compatibility_date": "2026-11-19",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "vophan.day/*",
+      "zone_name": "vophan.day"
+    }
+  ],
+  "assets": {
+    "directory": "./dist"
+  }
+}

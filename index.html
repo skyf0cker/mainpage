@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Li Hao</title>
+    <link rel="shortcut icon" href="/assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Pixelify+Sans:wght@700&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="top-row">
+        <div class="brand-group">
+          <h1 class="brand-title">LI HAO</h1>
+          <p id="subtitle-text" class="brand-subtitle"></p>
+        </div>
+        <div class="header-controls">
+          <button id="lang-btn" class="quiet-btn" type="button">中 / EN</button>
+          <button id="sfx-btn" class="quiet-btn" type="button" aria-pressed="true">
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              shape-rendering="crispEdges"
+              aria-hidden="true"
+            >
+              <rect x="2" y="4" width="2" height="4" fill="currentColor" />
+              <rect x="4" y="3" width="2" height="6" fill="currentColor" />
+              <rect x="6" y="2" width="1" height="8" fill="currentColor" />
+              <rect
+                class="sfx-wave"
+                x="8"
+                y="4"
+                width="1"
+                height="4"
+                fill="currentColor"
+              />
+              <rect
+                class="sfx-wave"
+                x="10"
+                y="3"
+                width="1"
+                height="6"
+                fill="currentColor"
+              />
+            </svg>
+            <span id="sfx-label">SFX</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="stage-section">
+        <div class="stage-wrap">
+          <div class="stage-frame">
+            <canvas
+              id="game-canvas"
+              width="960"
+              height="640"
+              aria-label="Li Hao interactive pixel RPG map"
+            ></canvas>
+            <div id="toast" class="copy-toast" role="status" aria-live="polite"></div>
+          </div>
+
+          <div
+            id="dialogue-box"
+            class="rpg-dialogue"
+            role="dialog"
+            aria-hidden="true"
+          >
+            <div class="rpg-dialogue-top">
+              <div class="rpg-portrait-frame">
+                <canvas
+                  data-role="portrait"
+                  width="32"
+                  height="32"
+                  class="rpg-portrait"
+                ></canvas>
+              </div>
+              <div class="rpg-dialogue-copy">
+                <div class="rpg-dialogue-header">
+                  <span data-role="speaker" class="rpg-speaker"></span>
+                  <span data-role="close-hint" class="rpg-close-hint"></span>
+                </div>
+                <p data-role="text" class="rpg-text"></p>
+              </div>
+            </div>
+            <div data-role="actions" class="rpg-actions"></div>
+          </div>
+        </div>
+        <p id="mobile-tap-hint" class="mobile-tap-hint"></p>
+      </section>
+
+      <footer class="bottom-row">
+        <div class="controls-summary">
+          <div class="arrow-keys" aria-hidden="true">
+            <span class="keycap">↑</span>
+            <span class="keycap">↓</span>
+            <span class="keycap">←</span>
+            <span class="keycap">→</span>
+          </div>
+          <span id="footer-controls-text" class="footer-muted"></span>
+          <span class="footer-sep">·</span>
+          <span id="treasure-counter" class="footer-treasure"></span>
+        </div>
+
+        <nav class="quick-links" aria-label="Quick links">
+          <button id="link-about" class="quick-link-btn" type="button"></button>
+          <span class="footer-sep">·</span>
+          <a
+            id="link-github"
+            class="quick-link"
+            href="https://github.com/skyf0cker"
+            target="_blank"
+            rel="noopener noreferrer"
+          >GitHub</a>
+          <span class="footer-sep">·</span>
+          <a
+            id="link-twitter"
+            class="quick-link"
+            href="https://twitter.com/vophanlee"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Twitter</a>
+          <span class="footer-sep">·</span>
+          <button id="link-email" class="quick-link-btn" type="button"></button>
+        </nav>
+      </footer>
+
+      <p id="credits-line" class="credits-line"></p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
