@@ -107,6 +107,7 @@ body {
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 14px;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 120ms ease, border-color 120ms ease;
 }
@@ -412,6 +413,11 @@ body {
     gap: 12px;
   }
 
+  .top-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
   .brand-title {
     font-size: 22px;
     line-height: 26px;
@@ -423,6 +429,7 @@ body {
 
   .quiet-btn {
     min-height: 34px;
+    padding: 6px 8px;
   }
 
   .stage-frame {
@@ -479,9 +486,8 @@ body {
     white-space: nowrap;
   }
 
-  .rpg-action-btn {
-    justify-content: center;
-    min-height: 40px;
+  .rpg-action-btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .mobile-tap-hint {
@@ -493,6 +499,11 @@ body {
   }
 
   .bottom-row {
+    justify-content: center;
+  }
+
+  .quick-links {
+    flex-wrap: wrap;
     justify-content: center;
   }
 

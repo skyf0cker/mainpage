@@ -5,6 +5,8 @@ export const PROFILE_META = {
   email: 'vophanlee@gmail.com',
   githubUrl: 'https://github.com/skyf0cker',
   twitterUrl: 'https://twitter.com/vophanlee',
+  blogName: 'MONOGRAPH',
+  blogUrl: 'https://thought.vophan.day',
 }
 
 export const UI_COPY: Record<
@@ -16,6 +18,8 @@ export const UI_COPY: Record<
     mobileTapHint: string
     treasureCounter: (found: number, total: number) => string
     aboutBtn: string
+    blogBtn: string
+    blogTitle: string
     githubBtn: string
     twitterBtn: string
     emailBtn: string
@@ -26,11 +30,13 @@ export const UI_COPY: Record<
 > = {
   zh: {
     subtitle: '使用方向键 / WASD 或鼠标点击行走 · Space 交互',
-    hintControl: '找到小岛上的 3 个宝箱，了解关于我的故事',
+    hintControl: '找到小岛上的 4 个宝箱，了解关于我的故事',
     footerControls: '/ WASD / 鼠标点击行走  ·  Space 交互',
     mobileTapHint: '轻触地图任意位置移动 · 点击宝箱直接互动',
     treasureCounter: (found, total) => `宝箱 ${found}/${total}`,
     aboutBtn: '关于我',
+    blogBtn: '博客',
+    blogTitle: 'MONOGRAPH — Agent 系统、平台工程、工具折腾记录与杂文',
     githubBtn: 'GitHub',
     twitterBtn: 'Twitter',
     emailBtn: 'Email',
@@ -40,11 +46,14 @@ export const UI_COPY: Record<
   },
   en: {
     subtitle: 'Walk with Arrow Keys, WASD, or Click · Space to interact',
-    hintControl: 'Find the 3 treasures on the island to learn about me',
+    hintControl: 'Find the 4 treasures on the island to learn about me',
     footerControls: '/ WASD / Click to walk  ·  Space to interact',
     mobileTapHint: 'Tap anywhere on the map to walk · Tap a chest to interact',
     treasureCounter: (found, total) => `Treasure ${found}/${total}`,
     aboutBtn: 'About',
+    blogBtn: 'Blog',
+    blogTitle:
+      'MONOGRAPH — Essays & notes on Agent systems, platform engineering, self-hosted tools & thoughts',
     githubBtn: 'GitHub',
     twitterBtn: 'Twitter',
     emailBtn: 'Email',
@@ -115,8 +124,8 @@ export const INTERACTIVE_TARGETS: InteractiveTarget[] = [
     },
     portrait: 'hero',
     text: {
-      zh: '这里藏着我的联系方式与社交账号。欢迎关注 Twitter，或者直接复制邮箱给我写信。',
-      en: 'Ways to connect with me. Follow along on X / Twitter or drop me an email anytime.',
+      zh: '这里藏着我的联系方式与日常输出。欢迎逛逛个人博客 MONOGRAPH、关注 Twitter，或者直接复制邮箱给我写信。',
+      en: 'Ways to connect and read along. Visit my blog MONOGRAPH, follow on X / Twitter, or drop me an email anytime.',
     },
     actions: [
       {
@@ -127,16 +136,16 @@ export const INTERACTIVE_TARGETS: InteractiveTarget[] = [
         primary: true,
       },
       {
+        id: 'blog',
+        label: { zh: 'MONOGRAPH · 博客', en: 'MONOGRAPH · Blog' },
+        kind: 'link',
+        url: 'https://thought.vophan.day',
+      },
+      {
         id: 'email',
         label: { zh: '复制邮箱', en: 'Copy Email' },
         kind: 'copy',
         copyValue: 'vophanlee@gmail.com',
-      },
-      {
-        id: 'github',
-        label: { zh: 'GitHub · skyf0cker', en: 'GitHub · skyf0cker' },
-        kind: 'link',
-        url: 'https://github.com/skyf0cker',
       },
       {
         id: 'close',
@@ -160,8 +169,8 @@ export const INTERACTIVE_TARGETS: InteractiveTarget[] = [
     },
     portrait: 'hero',
     text: {
-      zh: 'Hi，我是 Li Hao，一名关注 AI 与全栈开发的软件工程师。“Attention is all you need.”',
-      en: 'Hi, I\'m Li Hao, a software engineer focused on AI & full-stack development. "Attention is all you need."',
+      zh: 'Hi，我是 Li Hao，一名关注 AI 与全栈开发的软件工程师。平时在 MONOGRAPH 记录 Agent 系统、平台工程与工具折腾笔记。“Attention is all you need.”',
+      en: 'Hi, I\'m Li Hao, a software engineer focused on AI & full-stack development. I write about Agent systems, platform engineering, and self-hosted tools on MONOGRAPH. "Attention is all you need."',
     },
     actions: [
       {
@@ -170,6 +179,12 @@ export const INTERACTIVE_TARGETS: InteractiveTarget[] = [
         kind: 'link',
         url: 'https://github.com/skyf0cker',
         primary: true,
+      },
+      {
+        id: 'blog',
+        label: { zh: 'MONOGRAPH · 博客', en: 'MONOGRAPH · Blog' },
+        kind: 'link',
+        url: 'https://thought.vophan.day',
       },
       {
         id: 'twitter',
@@ -182,6 +197,45 @@ export const INTERACTIVE_TARGETS: InteractiveTarget[] = [
         label: { zh: '复制邮箱', en: 'Copy Email' },
         kind: 'copy',
         copyValue: 'vophanlee@gmail.com',
+      },
+      {
+        id: 'close',
+        label: { zh: '继续探索', en: 'Keep exploring' },
+        kind: 'close',
+      },
+    ],
+  },
+  {
+    id: 'chest-blog',
+    kind: 'chest',
+    tileX: 28,
+    tileY: 6,
+    hitbox: { x: 432, y: 80, w: 32, h: 32 },
+    bubbleAnchor: { x: 448, y: 74 },
+    faceDirection: 'right',
+    approachTile: { tx: 26, ty: 6 },
+    speaker: {
+      zh: '宝箱 #4 · 博客 MONOGRAPH',
+      en: 'TREASURE #4 · MONOGRAPH',
+    },
+    portrait: 'hero',
+    text: {
+      zh: '发现了笔记宝箱！MONOGRAPH 是我的个人博客，记录 Agent 系统、平台工程、工具折腾记录与杂文。',
+      en: 'Found the journal chest! MONOGRAPH is my personal blog — essays & notes on Agent systems, platform engineering, self-hosted tools & thoughts.',
+    },
+    actions: [
+      {
+        id: 'blog',
+        label: { zh: '阅读 MONOGRAPH', en: 'Read MONOGRAPH' },
+        kind: 'link',
+        url: 'https://thought.vophan.day',
+        primary: true,
+      },
+      {
+        id: 'github',
+        label: { zh: 'GitHub · skyf0cker', en: 'GitHub · skyf0cker' },
+        kind: 'link',
+        url: 'https://github.com/skyf0cker',
       },
       {
         id: 'close',
@@ -232,8 +286,8 @@ export const INTERACTIVE_TARGETS: InteractiveTarget[] = [
     },
     portrait: 'hero',
     text: {
-      zh: '欢迎来到 Li Hao 的像素小岛！可以用方向键、WASD 或鼠标点击地面行走，打开 3 个宝箱了解更多。',
-      en: 'Welcome to Li Hao\'s pixel island! Move with Arrow Keys, WASD, or by clicking anywhere. Open all 3 chests to explore.',
+      zh: '欢迎来到 Li Hao 的像素小岛！可以用方向键、WASD 或鼠标点击地面行走，打开 4 个宝箱了解更多。',
+      en: 'Welcome to Li Hao\'s pixel island! Move with Arrow Keys, WASD, or by clicking anywhere. Open all 4 chests to explore.',
     },
     actions: [
       {

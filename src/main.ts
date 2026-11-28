@@ -1,5 +1,5 @@
 import './styles/main.css'
-import { PROFILE_META, UI_COPY } from './config/profile'
+import { INTERACTIVE_TARGETS, PROFILE_META, UI_COPY } from './config/profile'
 import { RetroAudio } from './game/audio'
 import { GameEngine } from './game/engine'
 import type { Lang, TiledMap } from './game/types'
@@ -30,7 +30,11 @@ async function bootstrap(): Promise<void> {
   const creditsEl = document.getElementById('credits-line') as HTMLElement
   const langBtn = document.getElementById('lang-btn') as HTMLButtonElement
   const sfxBtn = document.getElementById('sfx-btn') as HTMLButtonElement
+  const headerBlogLink = document.getElementById(
+    'header-blog-link'
+  ) as HTMLAnchorElement
   const aboutBtn = document.getElementById('link-about') as HTMLButtonElement
+  const blogLink = document.getElementById('link-blog') as HTMLAnchorElement
   const emailBtn = document.getElementById('link-email') as HTMLButtonElement
   const toastEl = document.getElementById('toast') as HTMLElement
 
@@ -45,7 +49,9 @@ async function bootstrap(): Promise<void> {
 
   let lang: Lang = 'zh'
   let openedChests = 0
-  const totalChests = 3
+  const totalChests = INTERACTIVE_TARGETS.filter(
+    (t) => t.kind === 'chest'
+  ).length
   let toastTimer = 0
 
   const audio = new RetroAudio()
@@ -111,6 +117,9 @@ async function bootstrap(): Promise<void> {
     mobileTapHintEl.textContent = copy.mobileTapHint
     creditsEl.textContent = copy.credits
     aboutBtn.textContent = copy.aboutBtn
+    blogLink.textContent = copy.blogBtn
+    blogLink.title = copy.blogTitle
+    headerBlogLink.title = copy.blogTitle
     emailBtn.textContent = copy.emailBtn
     langBtn.textContent = lang === 'zh' ? '中 / EN' : 'EN / 中文'
     dialogue.setLang(lang)
